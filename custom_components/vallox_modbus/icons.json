@@ -5,6 +5,11 @@
         "default": "mdi:snowflake-melt"
       }
     },
+    "date": {
+      "filter_change_date": {
+        "default": "mdi:air-filter"
+      }
+    },
     "fan": {
       "ventilation": {
         "state_attributes": {

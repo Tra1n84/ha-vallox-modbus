@@ -19,6 +19,7 @@ from .helpers import async_find_yaml_hub, create_modbus_params
 
 PLATFORMS: list[Platform] = [
     Platform.BINARY_SENSOR,
+    Platform.DATE,
     Platform.FAN,
     Platform.NUMBER,
     Platform.SENSOR,

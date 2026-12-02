@@ -113,13 +113,14 @@ To change the settings later, open the entry and choose **Reconfigure**.
 | Binary sensor | Defrosting, Fault |
 | Number | Supply air temperature (Home, Away, Boost); fan speed (Home, Away, Boost) |
 | Number (disabled by default) | Supply air temperature (Extra); extract and supply fan speed (Extra); Boost, Fireplace and Extra duration |
+| Date | Filter change date |
 
 As in the core Vallox integration, the fan percentage is the configured fan
 speed of the active profile. The **Fan speed** sensor shows the current fan
 speed and reads 0 while the unit is switched off.
 
-The number entities only cover settings whose writes have been validated on
-hardware.
+The number and date entities only cover settings whose writes have been
+validated on hardware.
 
 ## Data updates
 
@@ -154,10 +155,18 @@ registers fail to answer, only the affected entities become unavailable.
   first screen of the mode settings (Info, then the pen icon); Fireplace is
   called Custom mode there. While the timer function is off, the profile runs
   until the mode is changed and *Profile duration* is unknown.
+- **Filter time remaining can follow a new filter change date later.** After the
+  *Filter change date* is changed, the unit recalculates its remaining filter
+  days within a few minutes, not always at once, so *Filter time remaining* can
+  show the old value until a later poll. *Remaining time for filter* is the last
+  filter change plus the filter change interval, as in the core integration,
+  while the "Replace filters" date on the MyVallox Control panel follows the
+  unit's remaining filter days. Both dates differ only while the filter change
+  is overdue or until the unit has recalculated.
 - **Not available over Modbus**, compared with the core integration: the
   extract efficiency sensor, the post-heater binary sensor, the bypass lock
-  switch, a writable filter change date, the profile actions, and device
-  model, software version and serial number.
+  switch, the profile actions and device model, software version and serial
+  number.
 
 ## Troubleshooting
 

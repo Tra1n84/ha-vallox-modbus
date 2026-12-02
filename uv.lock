@@ -1174,7 +1174,7 @@ dev = [
     { name = "ruff", specifier = ">=0.15" },
     { name = "serialx", specifier = "==1.11.0" },
     { name = "tmodbus", specifier = "==0.6.2" },
-    { name = "vallox-modbus", specifier = "==0.2.3" },
+    { name = "vallox-modbus", specifier = "==0.3.0" },
 ]
 
 [[package]]
@@ -3204,14 +3204,14 @@ wheels = [
 
 [[package]]
 name = "vallox-modbus"
-version = "0.2.3"
+version = "0.3.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "modbus-connection" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/6e/ee/888f3b42052b96215b7233b32f9b2d0637c5370454123cad55d9bd568d35/vallox_modbus-0.2.3.tar.gz", hash = "sha256:5594cbe89908a337dfe466e41fc3a518f141068bb4b4a160f9fd44394e5801f9", size = 40591, upload-time = "2026-11-26T13:13:28.361Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/5d/ff/aca3c075ca3306227ba83b5316baab51601a3f6229e88c14e9278fe0b628/vallox_modbus-0.3.0.tar.gz", hash = "sha256:9b3a3da835b10c856a1f61e373d5a238c07f2e3290c93e17bf31143fba696aff", size = 42863, upload-time = "2026-12-01T15:33:03.855Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/f4/48/4db5e57647fa540a19df3ee34a7a1ca1ed9f9f8c6cb6cd0e8f84444051ad/vallox_modbus-0.2.3-py3-none-any.whl", hash = "sha256:8bf23c04b8f4e8143ecc6e720f52cd5a092e6dac5130a2b7aecbd43dbbe4f011", size = 20444, upload-time = "2026-11-26T13:13:27.323Z" },
+    { url = "https://files.pythonhosted.org/packages/80/95/0b8ee90ae0e71c72d6a7f21694f570943ce30de2bc114989b0f53b3f750a/vallox_modbus-0.3.0-py3-none-any.whl", hash = "sha256:724a31d78a2d2299f69d0ed40883ba37f324b64ba90efad2e4b3b0fa1bb71de4", size = 21651, upload-time = "2026-12-01T15:33:02.908Z" },
 ]
 
 [[package]]
