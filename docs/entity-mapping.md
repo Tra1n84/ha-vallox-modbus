@@ -6,8 +6,8 @@ How the entities of this integration relate to the core `vallox` integration
 
 Assessed on 2026-11-22 against core `vallox` on `dev`, `vallox_websocket_api`
 7.0.0 data models 2.0.16 and 2.0.22, the Vallox Modbus manual D5269
-(20.04.2020) and `vallox-modbus` 0.2.0. `vallox-modbus` 0.2.3 reads and
-writes the same registers.
+(20.04.2020) and `vallox-modbus` 0.2.0. `vallox-modbus` 0.3.0 reads the same
+registers and adds the filter change date write.
 
 ## Identity
 
@@ -46,7 +46,7 @@ partly validated on hardware · ⛔ not available
 
 The status covers reads and, where the entity writes, writes. Sensor and
 binary sensor entities only read. The validation status follows
-`vallox-modbus/docs/hardware-validation.md` as of 2026-11-26.
+`vallox-modbus/docs/hardware-validation.md` as of 2026-12-02.
 
 The tables are grouped by platform and use the `A_CYC_*` names without the
 prefix. *Not in core* marks entities without a counterpart in the core
@@ -111,6 +111,12 @@ The core `ventilation` fan maps to the single fan entity.
 | `fireplace_duration`<br>not in core, disabled | `FIREPLACE_TIME` | 20545 | `async_set_fireplace_duration` | ✅ |
 | `extra_duration`<br>not in core, disabled | `EXTRA_TIME` | 20496 | `async_set_extra_duration` | ✅ |
 
+### Date
+
+| Key | `A_CYC_*` | Register | `vallox-modbus` | Status |
+| --- | --- | --- | --- | --- |
+| `filter_change_date` | `FILTER_CHANGED_*` | 20546–20548 | `settings.filter_change_date`<br>`async_set_filter_change_date` | ✅ |
+
 ### Not exposed
 
 Core entities and actions without a counterpart in this integration:
@@ -118,7 +124,6 @@ Core entities and actions without a counterpart in this integration:
 | Core entity | `A_CYC_*` | Register | `vallox-modbus` | Status |
 | --- | --- | --- | --- | --- |
 | switch `bypass_locked` | `BYPASS_LOCKED` | 20552 | `async_set_bypass_locked` | ⛔ write not validated, left out in v1 |
-| date `filter_change_date` | `FILTER_CHANGED_*` | 20546–20548 | no write in 0.2.3 | ⛔ |
 | actions `set_profile_fan_speed_*`, `set_profile` | — | — | setters, `async_set_profile` | ⛔ not in v1 |
 
 The remaining registers (Modbus and installation configuration, RH, CO2 and
@@ -129,8 +134,6 @@ VOC sensor arrays, raw input values) are only included in the diagnostics.
 - Hardware validation of the timer switch read of 21772 in the off state.
 - Hardware validation of `async_set_profile` with an explicit duration and of
   the timer switch writes. The fan presets do not use them.
-- Filter change date write, for the core `filter_change_date` date entity:
-  implemented in the library but not yet released or validated on hardware.
 - Bypass lock write validation, for the core `bypass_locked` switch.
 - Hardware validation of the Boost preset while the unit is defrosting. The
   control panel does not start Boost then.

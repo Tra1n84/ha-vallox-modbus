@@ -57,6 +57,11 @@
         "name": "Störung"
       }
     },
+    "date": {
+      "filter_change_date": {
+        "name": "Datum des Filterwechsels"
+      }
+    },
     "fan": {
       "ventilation": {
         "state_attributes": {
